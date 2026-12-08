@@ -9,9 +9,14 @@ function App() {
  
 
   return (
-    <>
-      <Datos />
-    </>
+    <div>
+      <header className='cabecera'>
+          <h1>Weather App</h1>
+      </header>
+      <div className='contenedor-principal'>
+        <Datos />
+      </div>
+    </div>
   )
 }
 

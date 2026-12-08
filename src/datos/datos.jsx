@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from "react";
+import Informacion from "../componentes/informacion";
 
 function Datos(){
 
     const [datos, setDatos] = useState(null)
+    const [pais, setPais] = useState("Dominican Republic")
+    const [enviar, setEnviar] = useState(false)
 
     useEffect(()=> {
-        fetch("https://api.weatherapi.com/v1/current.json?key=0e299dc3ede3467f8b5152204260812&q=London")
+        fetch(`https://api.weatherapi.com/v1/current.json?key=0e299dc3ede3467f8b5152204260812&q=${pais}`)
             .then((respuesta)=> {
                 if (!respuesta.ok) {
                     throw new Error("Error al obtener los datos")
@@ -18,7 +21,9 @@ function Datos(){
                 setDatos(data)
                 console.log(data)
             })
-    }, [])
+    }, [enviar])
+
+    //accedes a los datos mediante datos. y lo que quieras acceder al location o al current.
 
     if (!datos){
         return <p>Cargando...</p>
@@ -26,13 +31,32 @@ function Datos(){
     
     return(
         <div>
-            <li>
-                <ul>Nombre: {datos.location.name}</ul>
-                <ul>Region: {datos.location.region}</ul>
-                <ul>Pais: {datos.location.country}</ul>
-                <ul>Hora: {datos.location.localtime}</ul>
-                <ul>Condiciones Meteorologicas: {datos.current.temp_f}</ul>
-            </li>
+            <form method="GET">
+                <input 
+                    value={pais}
+                    onChange={(e)=> setPais(e.target.value)}
+                    placeholder="Escribe Tu Pais"
+                    className="entrada-texto"
+                />
+
+                <button onClick={()=> setEnviar(!enviar)}>Enviar</button>
+            </form>
+
+            <div>
+                <Informacion 
+                    nombre={datos.location.name}
+                    pais={datos.location.country}
+                    capital={datos.location.region}
+
+                    precipitacion={datos.current.chance_of_rain}
+                    sensacionTermica={datos.current.feelslike_c}
+                    nubes={datos.current.cloud}
+
+                    humedad={datos.current.humidity}
+                    temperatura={datos.current.temp_c}
+                    velocidadVientos={datos.current.wind_kph}
+                />
+            </div>
         </div>
     )
 }

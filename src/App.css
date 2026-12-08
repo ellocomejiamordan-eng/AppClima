@@ -1,0 +1,26 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.contenedor-principal {
+    background-color: slateblue;
+    width: 100%;
+    min-height: 85vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cabecera {
+    background-color: rgb(231 111 25);
+    height: 15vh;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
