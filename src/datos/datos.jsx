@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import "../estilos/informacion.css";
 import Informacion from "../componentes/informacion";
 
 function Datos(){
@@ -30,7 +31,7 @@ function Datos(){
     }
     
     return(
-        <div>
+        <div className="contenedor-principal">
             <form method="GET">
                 <input 
                     value={pais}
@@ -42,7 +43,7 @@ function Datos(){
                 <button onClick={()=> setEnviar(!enviar)}>Enviar</button>
             </form>
 
-            <div>
+          
                 <Informacion 
                     nombre={datos.location.name}
                     pais={datos.location.country}
@@ -51,12 +52,13 @@ function Datos(){
                     precipitacion={datos.current.chance_of_rain}
                     sensacionTermica={datos.current.feelslike_c}
                     nubes={datos.current.cloud}
+                    uv={datos.current.uv}
 
                     humedad={datos.current.humidity}
                     temperatura={datos.current.temp_c}
                     velocidadVientos={datos.current.wind_kph}
+                    presion={datos.current.pressure_mb}
                 />
-            </div>
         </div>
     )
 }

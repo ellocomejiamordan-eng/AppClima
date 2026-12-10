@@ -1,0 +1,44 @@
+.contenedor-principal {
+    min-height: 85vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-flow: column;
+}
+
+.informacion-pais {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 30vh;
+    flex-flow: row wrap;
+}
+
+.padre-lista {
+    background-color: whitesmoke;
+    box-shadow: 0px 0px 5px 1px black;
+    padding: 10px 20px 40px 20px;
+    border-left: 12px solid rgb(13 157 189);
+    border-radius: 10px 10px 10px 10px;
+    display: flex;
+    flex-flow: column;
+    justify-content: space-between;
+    min-height: 200px;
+    width: 310px;
+    margin: 20px 0px 20px 0px;
+}
+
+.padre-lista li {
+    list-style: none;
+}
+
+.espacio {
+    width: 100%;
+}
+
+.descripcion-tarjeta {
+    display: flex;
+    justify-content: center;
+    margin: 0px 0px 0px 0px;
+}
