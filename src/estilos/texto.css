@@ -1,0 +1,34 @@
+.caja-principal {
+    height: 100vh;
+    margin: 140px 0px 0px 0px;
+    display: flex;
+    flex-flow: column;
+}
+
+.articulo-caja {
+    max-width: 600px;
+    min-height: 30vh;
+    display: flex;
+    flex-flow: column;
+    justify-content: space-evenly;
+    margin: 0px 0px 0px 40px;
+    border-left: 4px solid rgb(13 157 189);
+    padding: 10px;
+    line-height: 23px;
+}
+
+.articulo-caja p{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen;
+}
+
+@media(max-width: 869px) {
+    .caja-principal{
+        margin: 400px 0px 0px 0px;
+    }
+}
+
+@media (max-width: 573px){
+    .caja-principal{
+        margin: 600px 0px 0px 0px;
+    }
+}

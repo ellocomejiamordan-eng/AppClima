@@ -26,7 +26,7 @@
     flex-flow: column;
     justify-content: space-between;
     min-height: 200px;
-    width: 310px;
+    max-width: 310px;
     margin: 20px 0px 20px 0px;
 }
 
@@ -48,7 +48,7 @@
 
 .boton-enviar {
     height: 40px;
-    width: 60px;
+    width: 80px;
     background-color: rgb(13 157 189);
     border: none;
     color: white;

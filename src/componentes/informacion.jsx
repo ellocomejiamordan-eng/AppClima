@@ -1,5 +1,6 @@
 import React from "react";
 import "../estilos/informacion.css"
+import Texto from "./texto";
 
 function Informacion({nombre, pais, capital, precipitacion, sensacionTermica, nubes, humedad, temperatura, velocidadVientos, presion, uv}){
 

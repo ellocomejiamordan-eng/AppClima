@@ -4,6 +4,8 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 import Datos from './datos/datos'
+import Texto from './componentes/texto'
+import Optimizacion from './componentes/optimizandoApp'
 
 function App() {
  
@@ -15,12 +17,14 @@ function App() {
       </header>
 
       <div className='alineamiento'>
-        <h2>Busca Tu Pais Y Revisa Las Condiciones Meteorologicas De Tu Pais</h2>
+        <h2>Busca tu pais y revisa las condiciones meteorologicas del mismo</h2>
       </div>
 
       <div className='contenedor-principal'>
         <Datos />
       </div>
+
+      <Optimizacion />
     </div>
   )
 }
