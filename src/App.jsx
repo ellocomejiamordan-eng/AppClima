@@ -13,6 +13,11 @@ function App() {
       <header className='cabecera'>
           <h1>Weather App</h1>
       </header>
+
+      <div className='alineamiento'>
+        <h2>Busca Tu Pais Y Revisa Las Condiciones Meteorologicas De Tu Pais</h2>
+      </div>
+
       <div className='contenedor-principal'>
         <Datos />
       </div>

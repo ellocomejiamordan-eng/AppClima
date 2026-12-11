@@ -1,5 +1,5 @@
 .contenedor-principal {
-    min-height: 85vh;
+    min-height: 40vh;
     width: 100%;
     display: flex;
     justify-content: center;
@@ -13,6 +13,7 @@
     align-items: center;
     height: 30vh;
     flex-flow: row wrap;
+    margin: 10px 0px 0px 0px;
 }
 
 .padre-lista {
@@ -27,6 +28,33 @@
     min-height: 200px;
     width: 310px;
     margin: 20px 0px 20px 0px;
+}
+
+.buscador-paises  {
+    width: 90%;
+    display: flex;
+    justify-content: center;
+}
+
+.entrada-texto {
+    height: 40px;
+    flex-grow: 1;
+    padding: 0px 0px 0px 10px;
+    border: none;
+    outline: 1px solid rgb(13 157 189);
+    accent-color: rgb(13 157 189);
+    border-radius: 8px 0px 0px 8px;
+}
+
+.boton-enviar {
+    height: 40px;
+    width: 60px;
+    background-color: rgb(13 157 189);
+    border: none;
+    color: white;
+    outline: 2px solid rgb(13 157 189);
+    outline-offset: -1px;
+    border-radius: 0px 8px 8px 0px;
 }
 
 .padre-lista li {

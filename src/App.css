@@ -15,3 +15,15 @@
     justify-content: center;
     align-items: center;
 }
+
+.alineamiento {
+    height: 20vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #000000;
+}
+
+.alineamiento h2 {
+    font-size: 1.467rem;
+}

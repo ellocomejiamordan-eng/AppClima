@@ -5,11 +5,14 @@ import Informacion from "../componentes/informacion";
 function Datos(){
 
     const [datos, setDatos] = useState(null)
-    const [pais, setPais] = useState("Dominican Republic")
+    const [pais, setPais] = useState(()=> {
+        const valor = localStorage.getItem("pais")
+        return valor ? valor : "Dominican Republic"
+    })
     const [enviar, setEnviar] = useState(false)
 
     useEffect(()=> {
-        fetch(`https://api.weatherapi.com/v1/current.json?key=0e299dc3ede3467f8b5152204260812&q=${pais}`)
+        fetch(`https://api.weatherapi.com/v1/current.json?key=0e299dc3ede3467f8b5152204260812&q=${encodeURIComponent(pais)}`)
             .then((respuesta)=> {
                 if (!respuesta.ok) {
                     throw new Error("Error al obtener los datos")
@@ -22,6 +25,8 @@ function Datos(){
                 setDatos(data)
                 console.log(data)
             })
+
+            localStorage.setItem("pais", pais && "Dominican Republic")
     }, [enviar])
 
     //accedes a los datos mediante datos. y lo que quieras acceder al location o al current.
@@ -32,7 +37,7 @@ function Datos(){
     
     return(
         <div className="contenedor-principal">
-            <form method="GET">
+            <form onSubmit={(e)=> e.preventDefault()} className="buscador-paises" method="GET">
                 <input 
                     value={pais}
                     onChange={(e)=> setPais(e.target.value)}
@@ -40,7 +45,7 @@ function Datos(){
                     className="entrada-texto"
                 />
 
-                <button onClick={()=> setEnviar(!enviar)}>Enviar</button>
+                <button className="boton-enviar" onClick={()=> setEnviar(!enviar)}>Enviar</button>
             </form>
 
           
